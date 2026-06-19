@@ -1,0 +1,32 @@
+{
+  "name": "taskflow-app",
+  "version": "1.0.0",
+  "description": "Modern TaskFlow app with frontend and backend",
+  "scripts": {
+    "start": "concurrently \"npm run start:frontend\" \"npm run start:backend\"",
+    "start:frontend": "cd client && npm start",
+    "start:backend": "cd server/backend && node server.js",
+    "build": "concurrently \"cd client && npm run build\" \"cd server/backend && npm run build\"",
+    "test": "concurrently \"cd client && npm test\" \"cd server/backend && npm test\"",
+    "install:all": "npm install && cd client && npm install && cd ../server/backend && npm install"
+  },
+  "devDependencies": {
+    "@types/node": "^18.15.0",
+    "@typescript-eslint/eslint-plugin": "^5.54.1",
+    "@typescript-eslint/parser": "^5.54.1",
+    "concurrently": "^7.6.0",
+    "eslint": "^8.35.0",
+    "typescript": "^4.9.5"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.74.4",
+    "@types/react-dom": "^19.1.2",
+    "axios": "^1.9.0",
+    "dotenv": "^16.0.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^6.7.0",
+    "helmet": "^7.0.0",
+    "mongoose": "^8.13.2",
+    "morgan": "^1.10.0"
+  }
+}
